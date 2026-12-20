@@ -2173,6 +2173,65 @@ main { padding-bottom: 26px !important; }
   .calendar-months.calendar-mobile-list .calendar-shift-text{font-size:11px!important;}
 }
 </style>
+<style id="t7a-visual">
+#login-overlay {
+  --accent:#65e5d4;
+  background:radial-gradient(ellipse at 20% 25%,#12354b,transparent 65%),#060e1c;
+  padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  align-items:flex-start;
+}
+.tema-rosa #login-overlay { --accent:#fbaacf }
+#login-overlay > .t7a-access.glass-panel {
+  margin:auto; display:grid; grid-template-columns: 48% 52%; width:min(928px,100%);
+  flex:none; background:#101e31; color:#f5f9ff; border:1px solid #ffffff21;
+  border-radius:26px; overflow:hidden; box-shadow:0 28px 80px #0005;
+}
+#login-overlay .t7a-access::before { display:none }
+.t7a-photo {
+  background:linear-gradient(#02142499,transparent 35%,transparent 58%,#031327e6),url('/login-pediatria.png') center 49%/cover;
+  padding:34px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.t7a-brand {display:flex; align-items:center; gap:10px; font-size:23px; font-weight:800; letter-spacing:-.04em}
+.t7a-brand svg {color:var(--accent)}
+.t7a-caption {font-size:22px; font-weight:650; letter-spacing:-.03em}
+.t7a-form {min-width:0; padding:48px clamp(28px,4vw,58px) 32px}
+.t7a-term {font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:.14em; font-weight:750}
+.t7a-form h2 {font-size:clamp(30px,3vw,38px); font-weight:750; line-height:1.15; letter-spacing:-.04em; margin:8px 0 22px}
+#login-overlay .t7a-form label {font-size:14px; color:#d7e2ee; text-transform:none; letter-spacing:0; font-weight:600}
+#login-overlay :is(#aluno-select-trigger,#senha-input) {
+  border:1px solid #39506a; background:#0a1727; border-radius:13px; color:white;
+  font-size:16px; text-align:left; min-height:54px; box-shadow:none;
+}
+#login-overlay #senha-input::placeholder, #login-overlay .login-student-trigger-hint {color:#a6b9ce}
+#login-overlay .login-student-trigger-hint {font-size:12px}
+#login-overlay .login-student-trigger-name {font-size:15px}
+#login-overlay .login-student-trigger-icon {background:#193746;color:var(--accent)}
+#login-overlay #login-submit-button {
+  background:var(--accent); color:#071c2e; font-size:16px; font-weight:750;
+  letter-spacing:0; box-shadow:none; min-height:52px; border-radius:13px;
+}
+#login-submit-button:not(:disabled):hover {filter:brightness(1.08)}
+#login-overlay #btn-trocar-senha-login {color:var(--accent); font-size:14px; min-height:44px}
+.t7a-credit {text-align:center; color:#99acc2; font-size:12px; margin:8px 0 0}
+#login-overlay :is(input,button):focus-visible,nav button:focus-visible {
+  outline:3px solid #7dd3fc!important; outline-offset:3px;
+}
+:is(#mobile-nav-menu,#ped-mobile-nav-menu) button {border-radius:12px; min-height:46px}
+:is(#mobile-bottom-nav,#ped-mobile-bottom-nav) .mobile-bottom-item>span:last-child {font-size:11px; line-height:1.2}
+:is(#mobile-bottom-nav,#ped-mobile-bottom-nav) .mobile-bottom-item {min-height:48px}
+.dark :is(#mobile-bottom-nav,#ped-mobile-bottom-nav) {background:#0c1829f7; border-top:1px solid #ffffff21}
+.dark:not(.tema-rosa) :is(#mobile-bottom-nav,#ped-mobile-bottom-nav) .is-active .mobile-bottom-icon {background:#18404d;color:#73eadc}
+.dark:not(.tema-rosa) main .stat-card {background:#101e31; border-color:#ffffff1f; box-shadow:0 4px 14px #03091329}
+@media(max-width:740px){
+  #login-overlay > .t7a-access.glass-panel {grid-template-columns:100%; max-width:430px; border-radius:21px}
+  .t7a-photo {height:clamp(96px,21dvh,186px);padding:18px; background-position:center,center 47%}
+  .t7a-brand {font-size:18px;gap:7px}
+  .t7a-caption {font-size:16px}
+  .t7a-form {padding:24px clamp(16px,5vw,26px) 18px}
+  .t7a-form h2 {margin:5px 0 12px}
+  #login-overlay input {font-size:16px}
+}
+</style>
 </head>
 <body class="flex flex-col lg:flex-row selection:bg-blue-500 selection:text-white">
 <div id="app-splash" class="splash-hidden fixed inset-0 z-[80] flex flex-col items-center justify-center text-white" aria-hidden="true">
@@ -2208,18 +2267,18 @@ window.filtrarSeletorAluno = window.filtrarSeletorAluno || function() {};
 <a href="https://wa.me/5561994559190?text=Olá%20André,%20estou%20a%20acessar%20o%20Painel%20de%20G.O." target="_blank" class="hidden lg:flex fixed bottom-4 right-4 z-50 w-12 h-12 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full items-center justify-center shadow-[0_4px_15px_rgba(16,185,129,0.4)] transition-all transform hover:scale-110 active:scale-95 group" title="Falar com André Victor no WhatsApp">
 <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
 </a>
-<div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background-image: linear-gradient(to bottom, rgba(2, 6, 14, 0.42), rgba(2, 6, 14, 0.72)), url('/login-pediatria.png'); background-size: cover; background-position: center center;">
-<div class="glass-panel rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4 text-center relative overflow-hidden transition-all duration-300 border border-blue-500/20">
-<div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-xl mx-auto flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.4)] shrink-0">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+<div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto">
+<div class="glass-panel t7a-access">
+<div class="t7a-photo">
+<div class="t7a-brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M3 14h6l3-8 4 16 3-8h6" stroke="#082138" stroke-width="2" stroke-linejoin="round"/></svg>T7A</div>
+<div class="t7a-caption">Internato médico</div>
 </div>
-<div class="space-y-1">
-<h2 class="text-xl font-outfit font-extrabold tracking-tight text-white">Escala de 2026.2</h2>
-<p class="text-[11px] text-zinc-400 font-medium">Turma T7A • <span class="text-blue-400 font-semibold">André Victor</span></p>
-</div>
+<div class="t7a-form">
+<p class="t7a-term">Turma T7A &nbsp; / &nbsp; 2026.2</p>
+<h2 class="font-outfit">Minha escala</h2>
 <div class="space-y-4 text-left pt-2">
 <div>
-<label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1.5">Selecione o seu Nome</label>
+<label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1.5" for="aluno-select-trigger">Nome</label>
 <div class="relative">
 <button type="button" id="aluno-select-trigger" class="login-student-trigger" onclick="abrirSeletorAluno()" aria-haspopup="dialog" aria-controls="aluno-picker-modal">
 <span class="login-student-trigger-icon" aria-hidden="true">
@@ -2290,10 +2349,10 @@ window.filtrarSeletorAluno = window.filtrarSeletorAluno || function() {};
 </div>
 </div>
 <div>
-<label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1.5">Senha de Acesso</label>
+<label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1.5" for="senha-input">Senha</label>
 <input type="password" id="senha-input" placeholder="Digite a senha" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-medium focus:outline-none focus:border-blue-500 text-center transition-all placeholder:text-zinc-500 shadow-inner">
 </div>
-<button type="button" id="login-submit-button" onclick="verificarSenha()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-65 disabled:cursor-wait text-white font-outfit font-bold tracking-wide py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(79,70,229,0.4)] active:scale-95 cursor-pointer text-sm">ACESSAR SISTEMA</button>
+<button type="button" id="login-submit-button" onclick="verificarSenha()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-65 disabled:cursor-wait text-white font-outfit font-bold tracking-wide py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(79,70,229,0.4)] active:scale-95 cursor-pointer text-sm">Acessar painel</button>
 <button type="button" id="faceid-login-button" onclick="entrarComFaceID()" class="hidden w-full items-center justify-center gap-2.5 py-3.5 rounded-xl border border-sky-400/25 bg-sky-400/[.08] text-sky-300 hover:bg-sky-400/[.14] font-outfit font-black tracking-wide text-sm transition-all active:scale-95">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 3H6a3 3 0 00-3 3v2m13-5h2a3 3 0 013 3v2M8 21H6a3 3 0 01-3-3v-2m13 5h2a3 3 0 003-3v-2M9 10h.01M15 10h.01M9 15c1.7 1.35 4.3 1.35 6 0"/></svg>
 ENTRAR COM FACE ID
@@ -2311,6 +2370,8 @@ ENTRAR COM FACE ID
 </div>
 </div>
 </div>
+</div>
+<p class="t7a-credit">André Victor · T7A</p>
 </div>
 <div id="aluno-picker-modal" class="login-student-modal" style="display:none" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="aluno-picker-title">
 <button type="button" class="login-student-picker-backdrop" onclick="fecharSeletorAluno()" aria-label="Fechar seleção de aluno"></button>
@@ -3454,7 +3515,7 @@ erroMsg.classList.remove('hidden');
 } finally {
 if (botao) {
 botao.disabled = false;
-botao.innerText = 'ACESSAR SISTEMA';
+botao.innerText = 'Acessar painel';
 }
 }
 };
