@@ -129,7 +129,6 @@ function team(i){
  const x=df[i]
  return '<div class="entry"><strong>'+pad(x.id)+' · '+x.unit+'</strong><p>'+x.teacher+'</p><small>Grupo A · '+x.members.join(', ')+'</small>'+
  (x.guest?'<p style="color:var(--df);font-weight:650">'+x.guest+' · Participante de outro grupo</p>':'')+
- (x.id===9?'<small>Lista parcial de internos</small>':'')+
  '<p style="margin:9px 0;font-size:14px">'+x.week.map((s,k)=>s?['Seg','Ter','Qua','Qui','Sex','Sáb'][k]+' '+s.split('').join('/'):'').filter(Boolean).join(' · ')+'</p></div>'
 }
 function dfCard(){
@@ -144,7 +143,7 @@ function fieldPanel(){
  df.map((x,i)=>'<option value="'+i+'" '+(field===i?'selected':'')+'>'+pad(x.id)+' · '+x.unit+' · '+x.teacher+'</option>').join('')+'</select>'+
  '<small style="margin:10px 0">M = manhã · T = tarde · N = noite. A escala semanal não especifica horários nem exceções de feriados.</small>'+
  (field>=0?team(field):'<details><summary style="cursor:pointer;padding:12px 0;font-weight:650">Ver equipes e convidados</summary>'+df.map((x,i)=>team(i)).join('')+'</details>')+
- '<small>Escala parcial até o campo 09. Convidados participam apenas deste rodízio.</small>'+localPicker()+'</section>'
+ '<small>Escala completa · 9 campos. Convidados participam apenas deste rodízio.</small>'+localPicker()+'</section>'
 }
 function weekly(date){
  if(filter!==1&&filter!==-1)return []
@@ -189,7 +188,7 @@ function progress(){
  return '<h1>Meu progresso</h1>'+selector()+'<section class="card"><h2>'+duration(done)+' concluídas de '+duration(sum)+' planejadas</h2><progress aria-label="Horas concluídas" value="'+done+'" max="'+(sum||1)+'"></progress><p>'+duration(sum-done)+' restantes na agenda pessoal</p><small>Marque as atividades concluídas na agenda após o horário de término. A carga oficial ainda não foi informada.</small></section>'+
  '<section class="card"><h2>Ranking pessoal de atividades</h2>'+([...ranking].sort((a,b)=>b[1]-a[1]).map(([name,count],i)=>'<div class="entry row"><strong>'+(i+1)+'. '+esc(name)+'</strong>'+count+'×</div>').join('')||'<p class="muted">As atividades concluídas aparecerão aqui por frequência.</p>')+'</section>'
 }
-function notices(){return '<h1>Avisos</h1><section class="card"><h2>Escalas de 2027.1</h2><p>MFC DF · Grupo A de 29/03 a 07/05. A lista foi recebida até parte do campo 09. Aguardando os demais campos e as escalas de Psiquiatria e Alexânia.</p><p class="muted">A agenda pessoal é para planejamento. Consulte a coordenação para confirmar os horários oficiais.</p></section>'}
+function notices(){return '<h1>Avisos</h1><section class="card"><h2>Escalas de 2027.1</h2><p>MFC DF · Grupo A de 29/03 a 07/05. A escala do Grupo A está completa, com 9 campos. Aguardamos as escalas de Psiquiatria e Alexânia.</p><p class="muted">A agenda pessoal é para planejamento. Consulte a coordenação para confirmar os horários oficiais.</p></section>'}
 function form(){
  let e=events.find(x=>x.id===editing)||{date:page===1&&mode===0&&day.startsWith('2027')?day:'',r:Math.max(0,filter)}
  const input=(name,title,type='text',extra='')=>'<label>'+title+'<input type="'+type+'" name="'+name+'" value="'+esc(e[name]||'')+'" '+extra+'></label>'
