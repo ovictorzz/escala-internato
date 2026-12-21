@@ -90,12 +90,82 @@ function entry(e){
  (e.location?'<small>'+esc(e.location)+'</small>':'')+(e.teacher?'<small>Preceptor(a) · '+esc(e.teacher)+'</small>':'')+
  '<div class="tools">'+button('edit:'+e.id,'Editar','compact')+(e.date+'T'+e.end<=now()?button('done:'+e.id,e.done?'Desmarcar conclusão':'Concluir','compact'):'')+'</div></div>'
 }
+// Grupo A, 2º rodízio. Colunas de segunda a sábado. Convidados não têm vínculo de turma.
+const dfStart='2027-03-29',dfEnd='2027-05-07'
+let df=[]
+function loadFields(rows){
+ const valid=s=>typeof s==='string'&&s.length>0&&s.length<=90
+ if(!Array.isArray(rows)||!rows.length||rows.length>100)throw Error()
+ const next=rows.map(({unit,teacher,members,guest,week},i)=>{
+  if(!valid(unit)||!valid(teacher)||!Array.isArray(members)||members.length>30||!members.every(valid)||
+     (guest!==undefined&&!valid(guest))||!Array.isArray(week)||week.length!==6||
+     !week.every(s=>['','M','T','TN','MT'].includes(s)))throw Error()
+  return {unit:esc(unit),teacher:esc(teacher),members:members.map(esc),guest:guest?esc(guest):'',week,id:i+1}
+ })
+ df=next
+}
+function localPicker(){
+ return df.length?button('clearDF','Fechar escala privada','compact'):
+ '<label style="margin:12px 0">Importar escala de MFC DF<input type="file" id="dfFile" accept=".json,application/json"></label><small>Selecione o arquivo JSON. Os dados ficam apenas nesta aba até você sair ou recarregar.</small>'
+}
+document.addEventListener('change',async ev=>{
+ if(ev.target.id!=='dfFile')return
+ const f=ev.target.files[0]
+ if(!f)return
+ try{
+  if(f.size>200000)throw Error()
+  loadFields(JSON.parse(await f.text()))
+  page=1;filter=1;startDF();show()
+ }catch{alert('Confira o arquivo selecionado. Use a escala MFC DF em formato JSON.')}
+})
+const shiftNames={M:'Manhã',T:'Tarde',MT:'Manhã e tarde',TN:'Tarde e noite'}
+let field=-1
+const myField=()=>df.findIndex(x=>x.members.includes(account))
+function dfShift(date,i){
+ if(!df[i]||date<dfStart||date>dfEnd)return ''
+ return shiftNames[df[i].week[at(date).getDay()-1]]||''
+}
+function team(i){
+ const x=df[i]
+ return '<div class="entry"><strong>'+pad(x.id)+' · '+x.unit+'</strong><p>'+x.teacher+'</p><small>Grupo A · '+x.members.join(', ')+'</small>'+
+ (x.guest?'<p style="color:var(--df);font-weight:650">'+x.guest+' · Participante de outro grupo</p>':'')+
+ (x.id===9?'<small>Lista parcial de internos</small>':'')+
+ '<p style="margin:9px 0;font-size:14px">'+x.week.map((s,k)=>s?['Seg','Ter','Qua','Qui','Sex','Sáb'][k]+' '+s.split('').join('/'):'').filter(Boolean).join(' · ')+'</p></div>'
+}
+function dfCard(){
+ const i=myField()
+ return '<section class="card"><div class="row"><h2>MFC no DF · Grupo A</h2><strong style="color:var(--df)">29/03 a 07/05/2027</strong></div>'+
+ (i>=0?team(i):'<p class="muted">2º rodízio · Confira os campos, turnos e preceptores.</p>')+
+ '<div style="margin-top:12px">'+button('rot:1',''+(df.length?'Consultar escala':'Importar escala')+' '+icon('arrow'),'primary')+'</div></section>'
+}
+function fieldPanel(){
+ if(!df.length)return '<section class="card"><h2>Grupo A · 29/03 a 07/05/2027</h2>'+localPicker()+'</section>'
+ return '<section class="card"><h2>Grupo A · 29/03 a 07/05/2027</h2><select id="field" aria-label="Campo de prática"><option value="-1">Todos os campos disponíveis</option>'+
+ df.map((x,i)=>'<option value="'+i+'" '+(field===i?'selected':'')+'>'+pad(x.id)+' · '+x.unit+' · '+x.teacher+'</option>').join('')+'</select>'+
+ '<small style="margin:10px 0">M = manhã · T = tarde · N = noite. A escala semanal não especifica horários nem exceções de feriados.</small>'+
+ (field>=0?team(field):'<details><summary style="cursor:pointer;padding:12px 0;font-weight:650">Ver equipes e convidados</summary>'+df.map((x,i)=>team(i)).join('')+'</details>')+
+ '<small>Escala parcial até o campo 09. Convidados participam apenas deste rodízio.</small>'+localPicker()+'</section>'
+}
+function weekly(date){
+ if(filter!==1&&filter!==-1)return []
+ let i=filter===1?field:myField()
+ return df.filter((x,k)=>(i===k||(filter===1&&i===-1))&&dfShift(date,k))
+}
+function fieldList(start,n){
+ if(!df.length||filter!==1&&(filter!==-1||myField()<0))return ''
+ const dates=Array.from({length:n},(_,j)=>shift(start,j)).filter(date=>weekly(date).length)
+ let rows=dates.map(date=>'<div class="entry"><strong>'+fmt(date,{weekday:'short',day:'2-digit',month:'2-digit'})+'</strong>'+
+ weekly(date).map(x=>'<p>'+x.unit+' · '+x.teacher+'<small>'+dfShift(date,x.id-1)+(x.guest?' · '+x.guest+' (outro grupo)':'')+'</small></p>').join('')+'</div>')
+ return '<section class="card"><h2>Turnos previstos · MFC DF</h2>'+
+ (!rows.length?'<p class="muted">Nenhum turno previsto neste período para a seleção.</p>':n>7&&filter===1&&field===-1?'<p class="muted">Escolha um dia no calendário ou filtre por campo para ver os turnos.</p>':rows.join(''))+'</section>'
+}
+
 function home(){
  const next=selected().find(e=>!e.done&&e.date+'T'+e.end>now())
  return '<section class="hero">'+$('#scene').innerHTML+'<div class="eyebrow">Semestre 2027.1</div><h1>'+(account?'Olá, '+esc(account.split(' ')[0])+'!':'Minha escala')+'</h1>'+
- '<p>Os três rodízios estão definidos. As datas e os grupos ainda serão confirmados.</p>'+button('add','＋ Adicionar atividade','primary')+'</section>'+
- '<h2>Rodízios do semestre</h2><div class="grid">'+rotations.map((r,i)=>button('rot:'+i,'<span class="row">'+icon(colors[i])+'<span>0'+(i+1)+'</span>'+icon('arrow')+'</span>'+r+'<small>Ver agenda</small>','rot','style="--tone:var(--'+colors[i]+')"')).join('')+'</div>'+
- '<div class="pair"><section class="card"><h2>Próxima atividade</h2>'+(next?entry(next):'<p class="muted">Sua agenda pessoal ainda não tem próximos compromissos.</p>')+'</section>'+
+ '<p>O segundo rodízio, de MFC no DF, vai de 29 de março a 7 de maio.</p>'+button('add','＋ Adicionar atividade','primary')+'</section>'+
+ '<h2>Rodízios do semestre</h2><div class="grid">'+rotations.map((r,i)=>button('rot:'+i,'<span class="row">'+icon(colors[i])+'<span>0'+(i+1)+'</span>'+icon('arrow')+'</span>'+r+'<small>'+(i===1?'29/03 a 07/05 · Ver escala':'Ver agenda')+'</small>','rot','style="--tone:var(--'+colors[i]+')"')).join('')+'</div>'+
+ dfCard()+'<div class="pair"><section class="card"><h2>Próxima atividade</h2>'+(next?entry(next):'<p class="muted">Sua agenda pessoal ainda não tem próximos compromissos.</p>')+'</section>'+
  '<section class="card"><h2>Seminários</h2>'+(selected().filter(e=>e.kind==='Seminário'&&!e.done&&e.date+'T'+e.end>now()).map(entry).join('')||'<p class="muted">Nenhum seminário agendado.</p>')+'</section></div>'
 }
 function options(i){return rotations.map((r,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+r+'</option>').join('')}
@@ -107,11 +177,11 @@ function agenda(){
  let list=selected().filter(e=>e.date>=start&&e.date<=shift(start,n-1))
  let heading=month?fmt(day,{month:'long',year:'numeric'}):week?fmt(start).slice(0,5)+' – '+fmt(shift(start,6)):fmt(day)
  let grid=mode?'<div class="days">'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(t=>'<b>'+t+'</b>').join('')+(month?'<span></span>'.repeat(at(start).getDay()):'')+Array.from({length:n},(_,i)=>{
- let date=shift(start,i);return button('day:'+date,Number(date.slice(-2)),(day===date?'picked ':'')+(list.some(e=>e.date===date)?'dot':''),'aria-label="'+fmt(date)+'"')}).join('')+'</div>':''
- return '<div class="row"><h1>Agenda pessoal</h1>'+button('add','＋ Atividade','primary')+'</div>'+selector()+
+ let date=shift(start,i);return button('day:'+date,Number(date.slice(-2)),(day===date?'picked ':'')+(list.some(e=>e.date===date)||weekly(date).length?'dot':''),'aria-label="'+fmt(date)+'"')}).join('')+'</div>':''
+ return '<div class="row"><h1>Agenda pessoal</h1>'+button('add','＋ Atividade','primary')+'</div>'+selector()+(filter===1?fieldPanel():'')+
  '<section class="card"><div class="row"><div>'+['Dia','Semana','Mês'].map((m,i)=>button('mode:'+i,m,'flat','aria-pressed="'+(mode===i)+'"')).join('')+'</div>'+button('today','Hoje','flat')+'</div>'+
- '<div class="row" style="margin-top:14px">'+button('prev','‹','compact','aria-label="Anterior"')+'<h3>'+heading+'</h3>'+button('next','›','compact','aria-label="Próximo"')+'</div>'+grid+'</section>'+
- '<section class="card"><h2>'+(filter<0?'Atividades':rotations[filter])+'</h2>'+(list.map(entry).join('')||'<p class="muted">Nenhuma atividade neste período.</p>')+'</section>'
+ '<div class="row" style="margin-top:14px">'+button('prev','‹','compact','aria-label="Anterior"')+'<h3>'+heading+'</h3>'+button('next','›','compact','aria-label="Próximo"')+'</div>'+grid+'</section>'+fieldList(start,n)+
+ '<section class="card"><h2>'+(filter<0?'Atividades pessoais':'Agenda pessoal · '+rotations[filter])+'</h2>'+(list.map(entry).join('')||'<p class="muted">Nenhuma atividade neste período.</p>')+'</section>'
 }
 function progress(){
  let list=selected(),sum=0,done=0,ranking=new Map()
@@ -119,7 +189,7 @@ function progress(){
  return '<h1>Meu progresso</h1>'+selector()+'<section class="card"><h2>'+duration(done)+' concluídas de '+duration(sum)+' planejadas</h2><progress aria-label="Horas concluídas" value="'+done+'" max="'+(sum||1)+'"></progress><p>'+duration(sum-done)+' restantes na agenda pessoal</p><small>Marque as atividades concluídas na agenda após o horário de término. A carga oficial ainda não foi informada.</small></section>'+
  '<section class="card"><h2>Ranking pessoal de atividades</h2>'+([...ranking].sort((a,b)=>b[1]-a[1]).map(([name,count],i)=>'<div class="entry row"><strong>'+(i+1)+'. '+esc(name)+'</strong>'+count+'×</div>').join('')||'<p class="muted">As atividades concluídas aparecerão aqui por frequência.</p>')+'</section>'
 }
-function notices(){return '<h1>Avisos</h1><section class="card"><h2>Escalas de 2027.1</h2><p>Aguardando a confirmação dos grupos, datas, unidades, preceptores e horários.</p><p class="muted">A agenda pessoal é para planejamento. Consulte a coordenação para confirmar os horários oficiais.</p></section>'}
+function notices(){return '<h1>Avisos</h1><section class="card"><h2>Escalas de 2027.1</h2><p>MFC DF · Grupo A de 29/03 a 07/05. A lista foi recebida até parte do campo 09. Aguardando os demais campos e as escalas de Psiquiatria e Alexânia.</p><p class="muted">A agenda pessoal é para planejamento. Consulte a coordenação para confirmar os horários oficiais.</p></section>'}
 function form(){
  let e=events.find(x=>x.id===editing)||{date:page===1&&mode===0&&day.startsWith('2027')?day:'',r:Math.max(0,filter)}
  const input=(name,title,type='text',extra='')=>'<label>'+title+'<input type="'+type+'" name="'+name+'" value="'+esc(e[name]||'')+'" '+extra+'></label>'
@@ -134,7 +204,7 @@ function render(){
  $('footer').textContent=account?'Agenda pessoal salva somente neste navegador.':'Prévia de 2027.1 · As atividades de teste são descartadas ao sair.'
 }
 function show(){render();window.scrollTo(0,0);main.focus({preventScroll:true})}
-document.addEventListener('change',ev=>{if(ev.target.id==='filter'){filter=Number(ev.target.value);render()}})
+document.addEventListener('change',ev=>{if(ev.target.id==='field'){field=Number(ev.target.value);render()}if(ev.target.id==='filter'){filter=Number(ev.target.value);if(filter===1&&page===1)startDF();render()}})
 document.addEventListener('submit',ev=>{
  ev.preventDefault();let f=ev.target,e=Object.fromEntries(new FormData(f));e.r=+e.r;e.title=e.title.trim()
  let fail=msg=>f.querySelector('[role=alert]').textContent=msg
@@ -145,6 +215,7 @@ document.addEventListener('submit',ev=>{
  if(!save([...events.filter(x=>x.id!==editing),e]))return
  day=e.date;editing=null;page=1;mode=0;filter=-1;show()
 })
+function startDF(){field=myField();day=today()>=dfStart&&today()<=dfEnd?today():dfStart;mode=1}
 function move(n){
  if(mode!==2)return shift(day,n*(mode?7:1))
  let d=at(day),k=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n)
@@ -154,10 +225,11 @@ document.addEventListener('click',ev=>{
  let b=ev.target.closest('[data-act]');if(!b)return
  let [a,v]=b.dataset.act.split(':')
  switch(a){
+ case 'clearDF':df=[];field=-1;break
  case 'theme':document.body.classList.toggle('dark');return
  case 'back':case 'logout':if(demo)location.href='./';else parent.postMessage({semester:a},location.origin);return
  case 'page':editing=null;page=+v;if(!page)filter=-1;break
- case 'rot':filter=+v;page=1;mode=2;break
+ case 'rot':filter=+v;page=1;mode=2;if(filter===1)startDF();break
  case 'today':day=today();mode=0;break
  case 'prev':case 'next':day=move(a==='prev'?-1:1);break
  case 'day':day=v;mode=0;break
