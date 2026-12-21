@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>T7A · Internato 2027.1</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;--bg:#f4f6fb;--paper:white;--ink:#152338;--quiet:#56667b;--line:#dbe3ed;--pop:#2359be;--hue:#6839aa;--df:#046692;--go:#087254}
-body.dark{--bg:#091322;--paper:#111f32;--ink:#f3f6fc;--quiet:#afc0d6;--line:#2a3b51;--pop:#85e6db;--hue:#c8adff;--df:#75d6ff;--go:#78ebbe;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;--bg:#f4f6fb;--paper:white;--ink:#152338;--quiet:#56667b;--line:#dbe3ed;--pop:#2359be;--hue:#6839aa;--df:#046692;--alex:#087254}
+body.dark{--bg:#091322;--paper:#111f32;--ink:#f3f6fc;--quiet:#afc0d6;--line:#2a3b51;--pop:#85e6db;--hue:#c8adff;--df:#75d6ff;--alex:#78ebbe;color-scheme:dark}
 button,input,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-height:44px;min-width:0}
 button{cursor:pointer;font-weight:650;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:hover{border-color:var(--pop);color:var(--pop)}:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
@@ -36,34 +36,41 @@ nav{position:fixed;bottom:0;left:0;right:0;border-radius:18px 18px 0 0;padding:7
 body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}main{padding:0 0 18px;gap:14px}.hero{border-radius:20px;padding:22px 20px 82px}.hero svg.art{width:100%;height:145px}.hero:before{background:linear-gradient(#17254a calc(100% - 145px),transparent)}.hero p{max-width:100%;font-size:14px}.hero button{margin-top:15px}
 .grid,.pair{grid-template-columns:100%;gap:10px}.rot,.card{padding:16px}.rot{gap:4px;font-size:16px}.rot .row{margin:0 0 4px}.rot .row svg:first-child{height:34px;width:34px;padding:6px}.days{gap:2px}.days button{min-height:40px}.row{gap:7px}.flat{padding:8px}.pair.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+body{--pop:#2254be}body.dark{--pop:#9dc6ff}
+body.pink{--pop:#ac195f}body.dark.pink{--pop:#ffacd7}
+body.pink .primary{background:#ffb1da}
+.wrap{max-width:980px}
+.rot{padding:15px;gap:5px;font-size:15px;flex-direction:row;align-items:center}
+.rot svg{color:var(--tone)}
+.rot span{flex:1}
+.rot small{margin-top:3px}
+h1{font-size:clamp(22px,3vw,30px)}
+header{padding-block:16px}
+.card{padding:17px}
+.shift{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center;margin:12px 0}
+.shift div{background:var(--bg);color:var(--df);font-size:14px;padding:8px 0;border-radius:10px;font-weight:750}
+.shift small{font-size:12px;font-weight:550}
+input[type=checkbox]{min-height:18px;width:18px}
+#tools{flex-wrap:wrap}
+#dfFile{max-width:100%;font-size:13px}
+@media(max-width:760px){.rot{padding:12px}.grid{gap:7px}header{gap:7px}.tools .compact{font-size:12px;padding:8px}.card{padding:14px} .wrap{width:93%}}
 </style>
 <body class="dark">
 <div class="wrap"><header><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 12h7l3-9 4 18 3-9h7"/></svg>T7A <small>Internato · 2027.1</small></div><div class="tools" id="tools"></div></header>
 <nav aria-label="Painel"></nav><main tabindex="-1"></main><footer class="muted"></footer></div>
-<template id="scene">
-<svg class="art" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#394d94"/><stop offset=".55" stop-color="#e7a7ac"/><stop offset="1" stop-color="#ffe4aa"/></linearGradient></defs>
-<path fill="url(#sky)" d="M0 0h600v300H0z"/><circle cx="377" cy="122" r="57" fill="#ffdda3"/><path fill="#ffeace" opacity=".55" d="M190 95q8-6 40-6 35-25 60-2 35 0 50 8M429 62q15-10 38-8 29-25 64 0 24-1 41 8"/>
-<path d="M240 71q9-2 14 5 5-9 14-9m12-14q6 0 10 4 5-6 10-5" fill="none" stroke="#293663" stroke-width="2"/>
-<path fill="#776ba7" d="M0 120Q120 61 289 148T600 98V300H0"/><path fill="#427f97" d="M0 172Q115 102 333 173T600 135V300H0"/>
-<path fill="#329896" d="M0 225Q110 138 335 197Q488 166 600 185V300H0"/>
-<g fill="#155869"><path d="M505 199v-60h4v60m34 0v-50h4v50"/><ellipse cx="507" cy="133" rx="16" ry="40"/><ellipse cx="545" cy="153" rx="12" ry="31"/></g>
-<path fill="#e9e6da" d="M327 155h145v48H327z"/><path fill="#214065" d="M313 155l33-24h107l30 24"/><path fill="#fff4de" d="M361 203v-56l36-25 35 25v56"/><path fill="none" stroke="#28436b" stroke-width="6" d="M355 148l42-29 41 29"/>
-<path stroke="#058778" stroke-width="7" d="M397 139v23m-11-11h22"/><path fill="#234f6c" d="M385 171h24v32h-24zm-51-7h19v18h-19zm106 0h21v18h-21z"/>
-<path fill="#186d76" d="M0 207Q200 178 400 204T600 188v112H0"/><path fill="#ffc990" d="M392 201c-124 47 126 21-85 99h100c145-90-108-62-4-99"/>
-<path fill="#0c4259" d="M0 240q120-60 337 60H0M430 300q100-79 170-81v81"/>
-</svg></template>
+
 <script>
 const $=s=>document.querySelector(s), main=$('main')
 const rotations=['Saúde Mental (Psiquiatria)','Medicina da Família e Comunidade — DF','Medicina da Família e Comunidade — Alexânia']
-const colors=['hue','df','go']
+const colors=['hue','df','alex']
 const paths={
  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',cal:'M3 6h18v15H3zM3 10h18M8 3v5m8-5v5',
  chart:'M4 20V10m8 10V4m8 16v-7',bell:'M5 16v-6a7 7 0 0 1 14 0v6l2 2H3l2-2m5 5h4',
  arrow:'M5 12h14m-6-6 6 6-6 6',sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
  hue:'M12 5a4 4 0 0 0-8 2 5 5 0 0 0 0 9 4 4 0 0 0 8 3V5a4 4 0 0 1 8 2 5 5 0 0 1 0 9 4 4 0 0 1-8 3M4 7l3 2m13-2-3 2M4 16l3-2m13 2-3-2',
  df:'M2 21h20M4 21V8h5v13m0-15V3h11v18M13 8h3m-3 4h3m-3 4h3',
- go:'M3 20C3 7 9 4 21 3c0 13-6 19-15 16m-3 2 12-12'}
+ alex:'M3 20C3 7 9 4 21 3c0 13-6 19-15 16m-3 2 12-12'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const pad=v=>String(v).padStart(2,'0')
@@ -119,7 +126,28 @@ document.addEventListener('change',async ev=>{
  }catch{alert('Confira o arquivo selecionado. Use a escala MFC DF em formato JSON.')}
 })
 const shiftNames={M:'Manhã',T:'Tarde',MT:'Manhã e tarde',TN:'Tarde e noite'}
-let field=-1
+let field=-1,face=false,saved=null
+const personalKey=()=>'t7:campo:2027.1:'+account
+function readWeek(){
+ saved=null
+ if(!account)return
+ try{
+  const obj=JSON.parse(localStorage.getItem(personalKey()))
+  if(obj&&typeof obj.unit==='string'&&Number.isInteger(obj.id)&&Array.isArray(obj.week)&&obj.week.length===6&&obj.week.every(x=>['','M','T','MT','TN'].includes(x)))saved=obj
+ }catch{}
+}
+function saveWeek(i){
+ const x=df[i]
+ try{
+  if(x)localStorage.setItem(personalKey(),JSON.stringify({unit:x.unit,id:x.id,week:x.week}))
+  else localStorage.removeItem(personalKey())
+  readWeek()
+ }catch{alert('Não foi possível salvar neste navegador.')}
+}
+function weekCard(x){
+ if(!x)return ''
+ return '<strong>'+pad(x.id)+' · '+esc(x.unit)+'</strong><div class="shift">'+x.week.map((s,i)=>'<div><small>'+['Seg','Ter','Qua','Qui','Sex','Sáb'][i]+'</small>'+(s?s.split('').join('/'):'—')+'</div>').join('')+'</div><small>M manhã · T tarde · N noite</small>'
+}
 const myField=()=>df.findIndex(x=>x.members.includes(account))
 function dfShift(date,i){
  if(!df[i]||date<dfStart||date>dfEnd)return ''
@@ -134,15 +162,15 @@ function team(i){
 function dfCard(){
  const i=myField()
  return '<section class="card"><div class="row"><h2>MFC no DF · Grupo A</h2><strong style="color:var(--df)">29/03 a 07/05/2027</strong></div>'+
- (i>=0?team(i):'<p class="muted">2º rodízio · Confira os campos, turnos e preceptores.</p>')+
+ (saved?weekCard(saved)+button('forget','Esquecer campo','flat'):i>=0?weekCard(df[i]):'<p class="muted">2º rodízio · Selecione a escala privada para consultar sua semana.</p>')+
  '<div style="margin-top:12px">'+button('rot:1',''+(df.length?'Consultar escala':'Importar escala')+' '+icon('arrow'),'primary')+'</div></section>'
 }
 function fieldPanel(){
- if(!df.length)return '<section class="card"><h2>Grupo A · 29/03 a 07/05/2027</h2>'+localPicker()+'</section>'
+ if(!df.length)return '<section class="card"><h2>Grupo A · 29/03 a 07/05/2027</h2>'+weekCard(saved)+localPicker()+'</section>'
  return '<section class="card"><h2>Grupo A · 29/03 a 07/05/2027</h2><select id="field" aria-label="Campo de prática"><option value="-1">Todos os campos disponíveis</option>'+
  df.map((x,i)=>'<option value="'+i+'" '+(field===i?'selected':'')+'>'+pad(x.id)+' · '+x.unit+' · '+x.teacher+'</option>').join('')+'</select>'+
  '<small style="margin:10px 0">M = manhã · T = tarde · N = noite. A escala semanal não especifica horários nem exceções de feriados.</small>'+
- (field>=0?team(field):'<details><summary style="cursor:pointer;padding:12px 0;font-weight:650">Ver equipes e convidados</summary>'+df.map((x,i)=>team(i)).join('')+'</details>')+
+ (field>=0?team(field)+(account?button('remember',saved?.id===df[field].id?'Campo salvo neste navegador':'Lembrar campo e turnos','compact'):''):'<details><summary style="cursor:pointer;padding:12px 0;font-weight:650">Ver equipes e convidados</summary>'+df.map((x,i)=>team(i)).join('')+'</details>')+
  '<small>Escala completa · 9 campos. Convidados participam apenas deste rodízio.</small>'+localPicker()+'</section>'
 }
 function weekly(date){
@@ -161,9 +189,8 @@ function fieldList(start,n){
 
 function home(){
  const next=selected().find(e=>!e.done&&e.date+'T'+e.end>now())
- return '<section class="hero">'+$('#scene').innerHTML+'<div class="eyebrow">Semestre 2027.1</div><h1>'+(account?'Olá, '+esc(account.split(' ')[0])+'!':'Minha escala')+'</h1>'+
- '<p>O segundo rodízio, de MFC no DF, vai de 29 de março a 7 de maio.</p>'+button('add','＋ Adicionar atividade','primary')+'</section>'+
- '<h2>Rodízios do semestre</h2><div class="grid">'+rotations.map((r,i)=>button('rot:'+i,'<span class="row">'+icon(colors[i])+'<span>0'+(i+1)+'</span>'+icon('arrow')+'</span>'+r+'<small>'+(i===1?'29/03 a 07/05 · Ver escala':'Ver agenda')+'</small>','rot','style="--tone:var(--'+colors[i]+')"')).join('')+'</div>'+
+ return '<div class="row"><h1>'+(account?'Olá, '+esc(account.split(' ')[0])+'!':'Minha escala')+'</h1>'+button('add','＋ Atividade','primary')+'</div>'+
+ '<div class="grid">'+rotations.map((r,i)=>button('rot:'+i,icon(colors[i])+'<span>'+r+'<small>'+(i===1?'29/03 a 07/05':'Datas a confirmar')+'</small>'+icon('arrow'),'rot','style="--tone:var(--'+colors[i]+')"')).join('')+'</div>'+
  dfCard()+'<div class="pair"><section class="card"><h2>Próxima atividade</h2>'+(next?entry(next):'<p class="muted">Sua agenda pessoal ainda não tem próximos compromissos.</p>')+'</section>'+
  '<section class="card"><h2>Seminários</h2>'+(selected().filter(e=>e.kind==='Seminário'&&!e.done&&e.date+'T'+e.end>now()).map(entry).join('')||'<p class="muted">Nenhum seminário agendado.</p>')+'</section></div>'
 }
@@ -172,13 +199,15 @@ function selector(){return '<select aria-label="Filtrar rodízio" id="filter"><o
 function agenda(){
  let d=at(day),month=mode===2,week=mode===1
  let start=month?day.slice(0,8)+'01':week?shift(day,-d.getDay()):day
+ if(start<'2027')start='2027-01-01'
  let n=month?new Date(d.getFullYear(),d.getMonth()+1,0).getDate():week?7:1
+ while(shift(start,n-1)>'2027-12-31')n--
  let list=selected().filter(e=>e.date>=start&&e.date<=shift(start,n-1))
- let heading=month?fmt(day,{month:'long',year:'numeric'}):week?fmt(start).slice(0,5)+' – '+fmt(shift(start,6)):fmt(day)
- let grid=mode?'<div class="days">'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(t=>'<b>'+t+'</b>').join('')+(month?'<span></span>'.repeat(at(start).getDay()):'')+Array.from({length:n},(_,i)=>{
+ let heading=month?fmt(day,{month:'long',year:'numeric'}):week?fmt(start).slice(0,5)+' – '+fmt(shift(start,n-1)):fmt(day)
+ let grid=mode?'<div class="days">'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(t=>'<b>'+t+'</b>').join('')+'<span></span>'.repeat(at(start).getDay())+Array.from({length:n},(_,i)=>{
  let date=shift(start,i);return button('day:'+date,Number(date.slice(-2)),(day===date?'picked ':'')+(list.some(e=>e.date===date)||weekly(date).length?'dot':''),'aria-label="'+fmt(date)+'"')}).join('')+'</div>':''
  return '<div class="row"><h1>Agenda pessoal</h1>'+button('add','＋ Atividade','primary')+'</div>'+selector()+(filter===1?fieldPanel():'')+
- '<section class="card"><div class="row"><div>'+['Dia','Semana','Mês'].map((m,i)=>button('mode:'+i,m,'flat','aria-pressed="'+(mode===i)+'"')).join('')+'</div>'+button('today','Hoje','flat')+'</div>'+
+ '<section class="card"><div class="row"><div>'+['Dia','Semana','Mês'].map((m,i)=>button('mode:'+i,m,'flat','aria-pressed="'+(mode===i)+'"')).join('')+'</div>'+(today().startsWith('2027')?button('today','Hoje','flat'):'')+'</div>'+
  '<div class="row" style="margin-top:14px">'+button('prev','‹','compact','aria-label="Anterior"')+'<h3>'+heading+'</h3>'+button('next','›','compact','aria-label="Próximo"')+'</div>'+grid+'</section>'+fieldList(start,n)+
  '<section class="card"><h2>'+(filter<0?'Atividades pessoais':'Agenda pessoal · '+rotations[filter])+'</h2>'+(list.map(entry).join('')||'<p class="muted">Nenhuma atividade neste período.</p>')+'</section>'
 }
@@ -197,7 +226,7 @@ function form(){
  '<p role="alert"></p><div class="tools"><button class="primary">Salvar</button>'+button('cancel','Cancelar')+(e.id?button('remove','Excluir','flat'):'')+'</div></form>'
 }
 function render(){
- $('#tools').innerHTML=button('theme',icon('sun'),'compact','aria-label="Alternar tema"')+button('back',account?'2026.2':'Voltar ao login','compact')+(account?button('logout','Sair','compact'):'')
+ $('#tools').innerHTML=button('theme',icon('sun'),'compact','aria-label="Alternar tema"')+button('color','Cor','compact')+(account?(face?button('face','Face ID','compact'):'')+button('logout','Sair','compact'):button('back','Entrar','compact'))
  $('nav').innerHTML=tabs.map((name,i)=>button('page:'+i,icon(['home','cal','chart','bell'][i])+name,'',page===i?'aria-current="page"':'')).join('')
  main.innerHTML=editing!==null?form():[home,agenda,progress,notices][page]()
  $('footer').textContent=account?'Agenda pessoal salva somente neste navegador.':'Prévia de 2027.1 · As atividades de teste são descartadas ao sair.'
@@ -225,12 +254,20 @@ document.addEventListener('click',ev=>{
  let [a,v]=b.dataset.act.split(':')
  switch(a){
  case 'clearDF':df=[];field=-1;break
- case 'theme':document.body.classList.toggle('dark');return
+ case 'remember':saveWeek(field);render();return
+ case 'forget':saveWeek(-1);render();return
+ case 'face':parent.postMessage({semester:'face'},location.origin);return
+ case 'color':case 'theme':{
+   const dark=a==='theme'
+   const on=document.body.classList.toggle(dark?'dark':'pink')
+   try{localStorage.setItem(dark?'tema':'corPainel',dark?(on?'escuro':'claro'):(on?'rosa':'azul'))}catch{}
+   return
+ }
  case 'back':case 'logout':if(demo)location.href='./';else parent.postMessage({semester:a},location.origin);return
  case 'page':editing=null;page=+v;if(!page)filter=-1;break
  case 'rot':filter=+v;page=1;mode=2;if(filter===1)startDF();break
- case 'today':day=today();mode=0;break
- case 'prev':case 'next':day=move(a==='prev'?-1:1);break
+ case 'today':day=today().startsWith('2027')?today():'2027-01-01';mode=0;break
+ case 'prev':case 'next':{const next=move(a==='prev'?-1:1);day=next.startsWith('2027')?next:next<'2027'?'2027-01-01':'2027-12-31';break}
  case 'day':day=v;mode=0;break
  case 'mode':mode=+v;break
  case 'add':editing='';break
@@ -244,11 +281,12 @@ document.addEventListener('click',ev=>{
 window.addEventListener('message',ev=>{
  if(demo||ev.source!==parent||ev.origin!==location.origin||ev.data?.semester!=='open')return
  account=ev.data.name||'';key=account?'t7a:2027.1:'+account:''
- document.body.classList.toggle('dark',ev.data.dark)
+ face=!!ev.data.face;readWeek();document.body.classList.toggle('dark',ev.data.dark)
  try{events=key?JSON.parse(localStorage.getItem(key)||'[]'):[]}catch{events=[]}
  if(!Array.isArray(events))events=[]
  show()
 })
+try{document.body.classList.toggle('pink',localStorage.getItem('corPainel')==='rosa');document.body.classList.toggle('dark',localStorage.getItem('tema')!=='claro')}catch{}
 render()
 if(!demo)parent.postMessage({semester:'ready'},location.origin)
 </script>
