@@ -3,7 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>T7A · Internato 2027.1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap">
 <style>
+#rotation27:empty{display:none}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;--bg:#f4f6fb;--paper:white;--ink:#152338;--quiet:#56667b;--line:#dbe3ed;--pop:#2359be;--hue:#6839aa;--df:#046692;--alex:#087254}
 body.dark{--bg:#091322;--paper:#111f32;--ink:#f3f6fc;--quiet:#afc0d6;--line:#2a3b51;--pop:#85e6db;--hue:#c8adff;--df:#75d6ff;--alex:#78ebbe;color-scheme:dark}
 button,input,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-height:44px;min-width:0}
@@ -55,10 +57,80 @@ input[type=checkbox]{min-height:18px;width:18px}
 #tools{flex-wrap:wrap}
 #dfFile{max-width:100%;font-size:13px}
 @media(max-width:760px){.rot{padding:12px}.grid{gap:7px}header{gap:7px}.tools .compact{font-size:12px;padding:8px}.card{padding:14px} .wrap{width:93%}}
+body{font-family:Inter,system-ui,sans-serif;--bg:#f8fafc;--brand:linear-gradient(135deg,#2563eb,#4f46e5);--tint:#2563eb14;--glow:#dbeafe;--edge:#e0e7ff;background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 40%),radial-gradient(circle at 100% 100%,var(--edge),transparent 28%),var(--bg);background-attachment:fixed;min-height:100vh}
+body.dark{--bg:#040509;--paper:#11141eee;--line:#ffffff1a;--quiet:#a9afbf;--pop:#82b5ff;--glow:#132553;--edge:#211c53}
+body.pink{--brand:linear-gradient(135deg,#db2777,#9333ea);--tint:#ec48991a;--glow:#fce7f3;--edge:#fae8ff}
+body.dark.pink{--glow:#411733;--edge:#2e1544;--pop:#f9a8d4}
+.wrap{width:100%;max-width:1580px;padding:0 20px 0 280px}
+header{border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand svg,.identify>svg,body .primary,body .primary:hover,.weeks button[aria-pressed],.weekdays button[aria-pressed],nav .desktop button[aria-current]{background:var(--brand);color:white;border-color:transparent}
+h1,h2,h3,button,.brand,.stat-card strong,.weekdays{font-family:Outfit,system-ui,sans-serif}
+main{padding:15px 0;gap:14px;grid-template-columns:minmax(0,1fr)}
+main:focus{outline:none}
+nav{display:block;position:fixed;inset:0 auto 0 0;width:257px;border-width:0 1px 0 0;border-radius:0;padding:24px 16px;overflow:auto;z-index:3}
+nav .mobile{display:none}
+.desktop,.others{display:grid;gap:9px}
+.desktop button,.others button{justify-content:start;padding:13px;gap:14px}
+.desktop button:hover{background-color:var(--tint)}
+.desktop:before{content:"T7A  /  2027.1";font:800 21px Outfit,system-ui;color:var(--pop);padding:0 12px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.caption{display:block;color:var(--quiet);font-size:11px;line-height:1.4;font-weight:750;text-transform:uppercase;letter-spacing:.1em}
+.desktop .caption{padding:0 12px 5px}
+#rotation27{display:flex;gap:5px;border-radius:16px;max-width:100%;background:var(--paper);padding:4px;border:1px solid var(--line)}
+#rotation27 button{flex:1;min-height:37px;font-size:14px;padding:6px 3px;background:transparent;border-color:transparent;color:var(--quiet)}
+#rotation27 button[aria-pressed=true]{color:var(--pop);background:var(--tint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pop) 24%, transparent)}
+.card,.weeks button,.weekdays button{box-shadow:0 8px 20px -15px #0006;border-radius:16px}
+.summary,.stats,.weeks,.weekdays,.turnos,.lower{display:grid;gap:12px;min-width:0}
+.summary{grid-template-columns:minmax(240px,5fr) minmax(0,8fr)}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.trio-spotlight,.stat-card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.trio-spotlight:before,.stat-card:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 0%,var(--tint),transparent 55%)}
+.identify{display:flex;align-items:center;gap:12px}.identify>svg{width:44px;height:44px;border-radius:13px;padding:10px}
+.identify h2{font-size:16px;margin:4px 0 0;line-height:1.25}
+.trio-spotlight #dfFile{padding:6px;font-size:12px}
+.trio-spotlight label{margin:0!important;font-size:12px}
+.trio-spotlight small,.stat-card small{font-size:11px}
+.stat-card{text-align:center;padding:10px 5px;align-items:center;gap:4px}
+.stat-card strong{font-size:24px;line-height:1.15;font-weight:850}
+.stat-card:nth-child(3) strong{color:var(--hue)}
+.stat-card:last-child strong{font-size:36px;color:var(--pop)}
+.count{display:flex;gap:6px}.count button{min-height:34px;padding:4px 10px;background:var(--tint);color:var(--pop)}
+.weeks{grid-template-columns:repeat(6,minmax(0,1fr))}
+.weekdays{grid-template-columns:repeat(7,minmax(0,1fr))}
+.weeks button,.weekdays button{flex-direction:column;gap:3px;padding:10px 3px;font-size:13px;border-radius:12px}
+.weeks small{font-size:11px}.weeks button[aria-pressed] small{color:#fff}
+.weekdays button{text-transform:uppercase;font-size:11px;letter-spacing:.06em}.weekdays strong{font-size:14px;letter-spacing:0}
+.banner{background:linear-gradient(105deg,var(--tint),var(--paper));border-radius:17px;border:1px solid color-mix(in srgb,var(--pop) 35%,transparent);padding:16px 20px}
+.banner .caption{color:var(--pop);margin-bottom:5px}
+.lower{grid-template-columns:1fr 3fr}
+.turnos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.members h3{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.person{display:flex;align-items:center;gap:8px;padding:9px 0;font-size:13px;font-weight:600}
+.person svg{color:var(--pop)}
+.turno-card{--tone:#f59e0b;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:22px 12px 12px;min-height:235px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--tone) 15%,transparent),transparent 60%),var(--paper);border-top-color:var(--tone)}
+.turno-1{--tone:#f97316}.turno-2{--tone:#818cf8}
+.disc{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#80808013;border:1px solid var(--line);color:var(--tone)}
+.disc svg{width:28px;height:28px}.turno-card h3{font-size:21px;line-height:1.16;letter-spacing:-.025em;text-wrap:balance}
+.foot{width:100%;margin-top:auto;padding-top:11px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--quiet)}
+.foot span{background:var(--tint);color:var(--pop);font-weight:700;border-radius:8px;padding:5px}
+.slot{width:100%}.slot strong{display:block}
+@media(max-width:1250px){.summary,.lower{grid-template-columns:100%}.members{order:2}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1023px){
+ .wrap{padding:0 14px}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ nav{padding:7px 3px calc(7px + env(safe-area-inset-bottom));inset:auto 0 0;width:100%;border-radius:18px 18px 0 0;border-width:1px 0 0;backdrop-filter:blur(20px)}
+ nav .desktop{display:none}nav .mobile{display:flex;justify-content:space-around}
+ nav .mobile button{flex:1;padding:7px 0;flex-direction:column;font-size:clamp(10px,2.8vw,12px);gap:4px}
+ nav .mobile button[aria-current]{color:var(--pop);background:var(--tint)}
+}
+@media(max-width:640px){
+ .stats{grid-template-columns:1fr 1fr}.weeks{grid-template-columns:repeat(3,minmax(0,1fr))}.weekdays{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .stats,.weekdays,.weeks{gap:8px}.stat-card{min-height:96px}.turnos{grid-template-columns:100%}
+ .turno-card{min-height:200px}.banner{padding:14px}.banner h2{font-size:17px}
+ #rotation27 button{font-size:12px}header{padding:12px 0;margin-bottom:12px}main{gap:12px}
+}
 </style>
 <body class="dark">
 <div class="wrap"><header><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 12h7l3-9 4 18 3-9h7"/></svg>T7A <small>Internato · 2027.1</small></div><div class="tools" id="tools"></div></header>
-<nav aria-label="Painel"></nav><main tabindex="-1"></main><footer class="muted"></footer></div>
+<nav aria-label="Painel"></nav><div id="rotation27" role="group" aria-label="Rodízio"></div><main tabindex="-1"></main><footer class="muted"></footer></div>
 
 <script>
 const $=s=>document.querySelector(s), main=$('main')
@@ -82,9 +154,9 @@ const today=()=>iso(new Date())
 const now=()=>today()+'T'+new Date().toTimeString().slice(0,5)
 const minutes=s=>+s.slice(0,2)*60 + +s.slice(3)
 const duration=m=>Math.floor(m/60)+'h'+(m%60?' '+m%60+'min':'')
-const tabs=['Início','Agenda','Progresso','Avisos']
+
 const button=(action,label,cls='',extra='')=>'<button type="button" class="'+cls+'" data-act="'+action+'" '+extra+'>'+label+'</button>'
-let page=0,filter=-1,day=today().startsWith('2027')?today():'2027-01-01',mode=2,editing=null,events=[],account='',key='',error=''
+let page=4,filter=-1,day=today().startsWith('2027')?today():'2027-01-01',mode=2,editing=null,events=[],account='',key='',error=''
 const demo=window.parent===window
 function save(next){
  try{if(key)localStorage.setItem(key,JSON.stringify(next))}
@@ -122,7 +194,9 @@ document.addEventListener('change',async ev=>{
  try{
   if(f.size>200000)throw Error()
   loadFields(JSON.parse(await f.text()))
-  page=1;filter=1;startDF();show()
+  rotation=1;startDF();focusDay=day
+  if(page===1)filter=1;else if(page!==5)page=4
+  show()
  }catch{alert('Confira o arquivo selecionado. Use a escala MFC DF em formato JSON.')}
 })
 const shiftNames={M:'Manhã',T:'Tarde',MT:'Manhã e tarde',TN:'Tarde e noite'}
@@ -148,7 +222,7 @@ function weekCard(x){
  if(!x)return ''
  return '<strong>'+pad(x.id)+' · '+esc(x.unit)+'</strong><div class="shift">'+x.week.map((s,i)=>'<div><small>'+['Seg','Ter','Qua','Qui','Sex','Sáb'][i]+'</small>'+(s?s.split('').join('/'):'—')+'</div>').join('')+'</div><small>M manhã · T tarde · N noite</small>'
 }
-const myField=()=>df.findIndex(x=>x.members.includes(account))
+const myField=()=>df.findIndex(x=>x.members.includes(esc(account)))
 function dfShift(date,i){
  if(!df[i]||date<dfStart||date>dfEnd)return ''
  return shiftNames[df[i].week[at(date).getDay()-1]]||''
@@ -175,24 +249,106 @@ function fieldPanel(){
 }
 function weekly(date){
  if(filter!==1&&filter!==-1)return []
+ if(!df.length&&saved&&rosterDay(saved,date))return [{...saved,unit:esc(saved.unit),teacher:'',remembered:true}]
  let i=filter===1?field:myField()
  return df.filter((x,k)=>(i===k||(filter===1&&i===-1))&&dfShift(date,k))
 }
 function fieldList(start,n){
- if(!df.length||filter!==1&&(filter!==-1||myField()<0))return ''
+ if((!df.length&&!saved)||filter!==1&&(filter!==-1||myField()<0&&!saved))return ''
  const dates=Array.from({length:n},(_,j)=>shift(start,j)).filter(date=>weekly(date).length)
  let rows=dates.map(date=>'<div class="entry"><strong>'+fmt(date,{weekday:'short',day:'2-digit',month:'2-digit'})+'</strong>'+
- weekly(date).map(x=>'<p>'+x.unit+' · '+x.teacher+'<small>'+dfShift(date,x.id-1)+(x.guest?' · '+x.guest+' (outro grupo)':'')+'</small></p>').join('')+'</div>')
+ weekly(date).map(x=>'<p>'+x.unit+(x.teacher?' · '+x.teacher:'')+'<small>'+(x.remembered?shiftNames[rosterDay(x,date)]:dfShift(date,x.id-1))+(x.guest?' · '+x.guest+' (outro grupo)':'')+'</small></p>').join('')+'</div>')
  return '<section class="card"><h2>Turnos previstos · MFC DF</h2>'+
  (!rows.length?'<p class="muted">Nenhum turno previsto neste período para a seleção.</p>':n>7&&filter===1&&field===-1?'<p class="muted">Escolha um dia no calendário ou filtre por campo para ver os turnos.</p>':rows.join(''))+'</section>'
 }
 
+Object.assign(paths,{
+ trio:'M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 4a4 4 0 0 1 0 7m2 4q4 1 4 6',
+ groups:'M2 20v-2q0-4 5-4h2q5 0 5 4v2M11 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M15 5a3 3 0 1 1 0 5m1 4q6 0 6 6',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ more:'M4 6h16M4 12h16M4 18h16',work:'M4 7h16v14H4zM9 7V3h6v4M8 12h8m-8 4h5',
+ moon:'M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 1 0 20.354 15.354Z'
+})
+let rotation=1,focusDay=today()>=dfStart&&today()<=dfEnd?today():dfStart,caps=0
+const capKey=()=>key+':capotes'
+const modes=[[0,'Hoje','home'],[4,'Meu trio','trio'],[5,'Todos os trios','groups'],[6,'Atividades','work'],[7,'Seminários','book'],[1,'Calendário','cal'],[3,'Recados e avisos','bell'],[2,'Progresso','chart']]
+const periods=['Manhã','Tarde','Noite']
+const shortDate=d=>fmt(d).slice(0,5)
+function modeButton([i,title,image],mobile=false){
+ const current=page===i||(mobile&&i===8&&[2,3,5,6].includes(page))
+ return button('page:'+i,icon(image)+'<span>'+(mobile&&i===1?'Agenda':title)+'</span>','',current?'aria-current="page"':'')
+}
+function navigation(){
+ const navButton=i=>modeButton(modes.find(m=>m[0]===i),true)
+ return '<div class="desktop"><small class="caption">Menu principal</small>'+modes.map(m=>modeButton(m)).join('')+'</div><div class="mobile">'+[0,4,1,7].map(navButton).join('')+modeButton([8,'Mais','more'],true)+'</div>'
+}
+function currentField(){
+ if(rotation!==1)return null
+ return df[field]||df[myField()]||(saved?{...saved,unit:esc(saved.unit),members:[]}:null)
+}
+const rosterDay=(x,d)=>x&&d>=dfStart&&d<=dfEnd?x.week[at(d).getDay()-1]||'':''
+const monday=d=>shift(d,-((at(d).getDay()+6)%7))
+const compact=d=>d<'2027-01-01'?'2027-01-01':d>'2027-12-31'?'2027-12-31':d
+const personal=(d,r)=>events.filter(e=>e.date===d&&(r===-1||e.r===r)).sort((a,b)=>a.start.localeCompare(b.start))
+function groupSelector(){
+ return '<select aria-label="Grupo selecionado" id="group27">'+(field===-1?'<option value="-1">Escolha seu campo</option>':'')+df.map((x,i)=>'<option value="'+i+'" '+(i===field?'selected':'')+'>'+pad(x.id)+' · '+x.unit+' · '+x.teacher+'</option>').join('')+'</select>'
+}
+function scheduleGrid(d,x,r){
+ const planned=rosterDay(x,d)
+ const items=personal(d,r)
+ return '<div class="turnos">'+periods.map((period,i)=>{
+ const duty=planned.includes('MTN'[i])
+ const matches=items.filter(e=>{const t=minutes(e.start);return (t<720?0:t<1080?1:2)===i})
+ const state=duty||matches.length?'Programado':x&&d>=dfStart&&d<=dfEnd?'Livre':'Sem escala'
+ return '<section class="turno-card card turno-'+i+'"><div class="disc">'+icon(i===2?'moon':'sun')+'</div><small class="caption">'+period+'</small><h3>'+(duty?x.unit:matches.length?esc(matches[0].title):state)+'</h3>'+
+ (duty?'<small>'+(x.teacher||'Horário a confirmar')+'</small>':'')+
+ matches.map(e=>'<div class="slot">'+(duty||e!==matches[0]?'<strong>'+esc(e.title)+'</strong>':'')+'<small>'+esc([e.location,e.teacher].filter(Boolean).join(' · '))+'</small>'+button('edit:'+e.id,e.start+' – '+e.end,'flat')+'</div>').join('')+
+ '<div class="foot"><span>'+(duty?'Hora a confirmar':shortDate(d))+'</span><b>'+state+'</b></div></section>'
+ }).join('')+'</div>'
+}
+function individual(){
+ const x=currentField(),start=monday(focusDay),isDF=rotation===1
+ const dates=Array.from({length:7},(_,i)=>shift(start,i)).filter(d=>d.startsWith('2027')&&(!isDF||d>=dfStart&&d<=dfEnd))
+ const lessons=dates.flatMap(d=>personal(d,rotation))
+ const total=dates.reduce((n,d)=>n+rosterDay(x,d).length,0)
+ const week=isDF?Math.round((at(start)-at(dfStart))/604800000)+1:0
+ const stat=(label,value,hint,extra='')=>'<div class="stat-card card"><small class="caption">'+label+'</small><strong>'+value+'</strong><small>'+hint+'</small>'+extra+'</div>'
+ const range=shortDate(dates[0])+' – '+shortDate(dates.at(-1))
+ const members=x?.members||[]
+ const label=x?pad(x.id)+' · '+x.unit:isDF?'Grupo A · MFC DF':'Aguardando divisão da turma'
+ const group='<section class="trio-spotlight card"><div class="identify">'+icon('trio')+'<div><small class="caption">Grupo selecionado</small><h2>'+label+'</h2></div></div>'+
+ (isDF?(df.length?groupSelector()+(account&&x?button('remember',saved?.id===x.id?'Campo salvo':'Lembrar campo','flat'):''):saved?button('forget','Esquecer campo','flat'):localPicker()):'<small>Datas e grupos a confirmar</small>')+'</section>'
+ const stats='<div class="stats">'+stat('Período',isDF?week+' de 6':'—',range)+stat('Turnos/sem.',x?total:'—',x?'Escala prevista':'A confirmar')+stat('Carga horária',lessons.length?duration(lessons.reduce((n,e)=>n+minutes(e.end)-minutes(e.start),0)):'—',lessons.length?'Agenda pessoal':'A confirmar')+
+ stat('Capotes',caps,'Pessoal','<div class="count">'+button('cap:-1','−1','compact','aria-label="Diminuir capotes"')+button('cap:1','+1','compact','aria-label="Aumentar capotes"')+'</div>')+'</div>'
+ const weeks=isDF?'<div class="weeks">'+Array.from({length:6},(_,i)=>{
+ const a=shift(dfStart,i*7),b=i===5?dfEnd:shift(a,6)
+ return button('week:'+a,'Semana '+(i+1)+'<small>'+shortDate(a)+' – '+shortDate(b)+'</small>','',week===i+1?'aria-pressed="true"':'')
+ }).join('')+'</div>':'<div class="row">'+button('week:'+compact(shift(start,-7)),'‹ Anterior')+range+button('week:'+compact(shift(start,7)),'Próxima ›')+'</div>'
+ const weekdays='<div class="weekdays">'+dates.map(d=>button('pick:'+d,fmt(d,{weekday:'short'}).replace('.','')+'<strong>'+shortDate(d)+'</strong>','',d===focusDay?'aria-pressed="true"':'')).join('')+'</div>'
+ return '<div class="summary">'+group+stats+'</div><small class="caption">Navegação por semanas</small>'+weeks+
+ '<div class="banner row"><div><small class="caption">● '+fmt(focusDay,{weekday:'long'})+' · '+shortDate(focusDay)+'</small><h2>'+rotations[rotation]+'</h2></div>'+button('add','＋ Atividade','primary')+'</div>'+weekdays+
+ '<div class="lower"><div class="card members"><h3>Membros do trio</h3>'+members.map(name=>'<div class="person">'+icon('trio')+name+'</div>').join('')+
+ (x?.guest?'<div class="person">'+x.guest+' · Outro grupo</div>':'')+(!members.length?'<small>'+(isDF?(df.length?'Selecione um campo para ver a equipe.':'Abra a escala para consultar os nomes.'):'A confirmar')+'</small>':'')+
+ (isDF?button('page:5','Todos os trios','flat'):'')+'</div>'+scheduleGrid(focusDay,x,rotation)+'</div>'
+}
 function home(){
- const next=selected().find(e=>!e.done&&e.date+'T'+e.end>now())
- return '<div class="row"><h1>'+(account?'Olá, '+esc(account.split(' ')[0])+'!':'Minha escala')+'</h1>'+button('add','＋ Atividade','primary')+'</div>'+
- '<div class="grid">'+rotations.map((r,i)=>button('rot:'+i,icon(colors[i])+'<span>'+r+'<small>'+(i===1?'29/03 a 07/05':'Datas a confirmar')+'</small>'+icon('arrow'),'rot','style="--tone:var(--'+colors[i]+')"')).join('')+'</div>'+
- dfCard()+'<div class="pair"><section class="card"><h2>Próxima atividade</h2>'+(next?entry(next):'<p class="muted">Sua agenda pessoal ainda não tem próximos compromissos.</p>')+'</section>'+
- '<section class="card"><h2>Seminários</h2>'+(selected().filter(e=>e.kind==='Seminário'&&!e.done&&e.date+'T'+e.end>now()).map(entry).join('')||'<p class="muted">Nenhum seminário agendado.</p>')+'</section></div>'
+ const d=today(),x=currentField(),next=events.filter(e=>!e.done&&e.date+'T'+e.end>now()).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0]
+ return '<section class="banner row"><div><small class="caption">Hoje · '+fmt(d,{weekday:'long'})+'</small><h1>'+(account?'Olá, '+esc(account.split(' ')[0])+'!':'Internato 2027.1')+'</h1><small>'+(d.startsWith('2027')?fmt(d):'O semestre ainda não começou.')+'</small></div>'+button('add','＋ Atividade','primary')+'</section>'+
+ (d.startsWith('2027')?scheduleGrid(d,x,rotation):'')+
+ '<div class="pair"><section class="card"><h2>Próxima atividade pessoal</h2>'+(next?entry(next):'<small>Nenhuma atividade cadastrada.</small>')+'</section>'+dfCard()+'</div>'
+}
+function allGroups(){
+ if(rotation!==1)return '<h1>Todos os trios</h1><section class="card">'+rotations[rotation]+' · Grupos a confirmar</section>'
+ return '<div class="row"><h1>Todos os trios</h1>'+ (df.length?localPicker():'')+'</div>'+
+ (!df.length?fieldPanel():'<div class="pair">'+df.map((x,i)=>'<section class="card">'+team(i)+button('group:'+i,'Ver turnos '+icon('arrow'),'flat')+'</section>').join('')+'</div>')
+}
+function activities(seminars){
+ const list=selected().filter(e=>!seminars||e.kind==='Seminário')
+ return '<div class="row"><h1>'+(seminars?'Seminários':'Atividades')+'</h1>'+button('add','＋ '+(seminars?'Seminário':'Atividade'),'primary')+'</div>'+selector()+
+ '<section class="card">'+(list.map(entry).join('')||'<p class="muted">Nenhum registro para esta seleção.</p>')+'</section>'
+}
+function more(){
+ return '<h1>Menu principal</h1><div class="card others">'+modes.filter(m=>[5,6,3,2].includes(m[0])).map(m=>modeButton(m)).join('')+'</div>'
 }
 function options(i){return rotations.map((r,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+r+'</option>').join('')}
 function selector(){return '<select aria-label="Filtrar rodízio" id="filter"><option value="-1">Todos os rodízios</option>'+options(filter)+'</select>'}
@@ -206,7 +362,7 @@ function agenda(){
  let heading=month?fmt(day,{month:'long',year:'numeric'}):week?fmt(start).slice(0,5)+' – '+fmt(shift(start,n-1)):fmt(day)
  let grid=mode?'<div class="days">'+['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(t=>'<b>'+t+'</b>').join('')+'<span></span>'.repeat(at(start).getDay())+Array.from({length:n},(_,i)=>{
  let date=shift(start,i);return button('day:'+date,Number(date.slice(-2)),(day===date?'picked ':'')+(list.some(e=>e.date===date)||weekly(date).length?'dot':''),'aria-label="'+fmt(date)+'"')}).join('')+'</div>':''
- return '<div class="row"><h1>Agenda pessoal</h1>'+button('add','＋ Atividade','primary')+'</div>'+selector()+(filter===1?fieldPanel():'')+
+ return '<div class="row"><h1>Calendário</h1>'+button('add','＋ Atividade','primary')+'</div>'+selector()+(filter===1?fieldPanel():'')+
  '<section class="card"><div class="row"><div>'+['Dia','Semana','Mês'].map((m,i)=>button('mode:'+i,m,'flat','aria-pressed="'+(mode===i)+'"')).join('')+'</div>'+(today().startsWith('2027')?button('today','Hoje','flat'):'')+'</div>'+
  '<div class="row" style="margin-top:14px">'+button('prev','‹','compact','aria-label="Anterior"')+'<h3>'+heading+'</h3>'+button('next','›','compact','aria-label="Próximo"')+'</div>'+grid+'</section>'+fieldList(start,n)+
  '<section class="card"><h2>'+(filter<0?'Atividades pessoais':'Agenda pessoal · '+rotations[filter])+'</h2>'+(list.map(entry).join('')||'<p class="muted">Nenhuma atividade neste período.</p>')+'</section>'
@@ -219,7 +375,7 @@ function progress(){
 }
 function notices(){return '<h1>Avisos</h1><section class="card"><h2>Escalas de 2027.1</h2><p>MFC DF · Grupo A de 29/03 a 07/05. A escala do Grupo A está completa, com 9 campos. Aguardamos as escalas de Psiquiatria e Alexânia.</p><p class="muted">A agenda pessoal é para planejamento. Consulte a coordenação para confirmar os horários oficiais.</p></section>'}
 function form(){
- let e=events.find(x=>x.id===editing)||{date:page===1&&mode===0&&day.startsWith('2027')?day:'',r:Math.max(0,filter)}
+ let e=events.find(x=>x.id===editing)||{date:page===4?focusDay:page===1&&mode===0&&day.startsWith('2027')?day:'',kind:page===7?'Seminário':'Prática',r:page===4||page===0?rotation:Math.max(0,filter)}
  const input=(name,title,type='text',extra='')=>'<label>'+title+'<input type="'+type+'" name="'+name+'" value="'+esc(e[name]||'')+'" '+extra+'></label>'
  return '<h1>'+(e.id?'Editar':'Adicionar')+' atividade</h1><form class="card"><small>Uso pessoal. Não inclua informações de pacientes.</small><label>Rodízio<select name="r">'+options(e.r)+'</select></label><label>Tipo<select name="kind"><option>Prática</option><option '+(e.kind==='Seminário'?'selected':'')+'>Seminário</option><option '+(e.kind==='Aula'?'selected':'')+'>Aula</option></select></label>'+
  input('title','Atividade','text','required maxlength="80"')+input('date','Data','date','required min="2027-01-01" max="2027-12-31"')+'<div class="pair fields">'+input('start','Início','time','required')+input('end','Fim','time','required')+'</div>'+input('location','Local (opcional)','text','maxlength="90"')+input('teacher','Preceptor(a) (opcional)','text','maxlength="80"')+
@@ -227,12 +383,13 @@ function form(){
 }
 function render(){
  $('#tools').innerHTML=button('theme',icon('sun'),'compact','aria-label="Alternar tema"')+button('color','Cor','compact')+(account?(face?button('face','Face ID','compact'):'')+button('logout','Sair','compact'):button('back','Entrar','compact'))
- $('nav').innerHTML=tabs.map((name,i)=>button('page:'+i,icon(['home','cal','chart','bell'][i])+name,'',page===i?'aria-current="page"':'')).join('')
- main.innerHTML=editing!==null?form():[home,agenda,progress,notices][page]()
+ $('nav').innerHTML=navigation()
+ $('#rotation27').innerHTML=editing!==null||![0,4,5].includes(page)?'':['Psiquiatria','MFC DF','MFC Alexânia'].map((label,i)=>button('switch:'+i,label,'','aria-pressed="'+(rotation===i)+'"')).join('')
+ main.innerHTML=editing!==null?form():[home,agenda,progress,notices,individual,allGroups,()=>activities(false),()=>activities(true),more][page]()
  $('footer').textContent=account?'Agenda pessoal salva somente neste navegador.':'Prévia de 2027.1 · As atividades de teste são descartadas ao sair.'
 }
 function show(){render();window.scrollTo(0,0);main.focus({preventScroll:true})}
-document.addEventListener('change',ev=>{if(ev.target.id==='field'){field=Number(ev.target.value);render()}if(ev.target.id==='filter'){filter=Number(ev.target.value);if(filter===1&&page===1)startDF();render()}})
+document.addEventListener('change',ev=>{if(ev.target.id==='group27'){field=Number(ev.target.value);render()}if(ev.target.id==='field'){field=Number(ev.target.value);render()}if(ev.target.id==='filter'){filter=Number(ev.target.value);if(filter===1&&page===1)startDF();render()}})
 document.addEventListener('submit',ev=>{
  ev.preventDefault();let f=ev.target,e=Object.fromEntries(new FormData(f));e.r=+e.r;e.title=e.title.trim()
  let fail=msg=>f.querySelector('[role=alert]').textContent=msg
@@ -241,9 +398,12 @@ document.addEventListener('submit',ev=>{
  if(events.some(x=>x.id!==editing&&x.date===e.date&&e.start<x.end&&e.end>x.start))return fail('Esse horário coincide com outra atividade da sua agenda.')
  e.id=editing||crypto.randomUUID();e.done=!!events.find(x=>x.id===editing)?.done&&e.date+'T'+e.end<=now()
  if(!save([...events.filter(x=>x.id!==editing),e]))return
- day=e.date;editing=null;page=1;mode=0;filter=-1;show()
+ day=e.date;editing=null;mode=0;filter=-1
+ if(page===4&&e.r===rotation&&(rotation!==1||day>=dfStart&&day<=dfEnd))focusDay=day
+ else if(page!==6&&!(page===7&&e.kind==='Seminário'))page=1
+ show()
 })
-function startDF(){field=myField();day=today()>=dfStart&&today()<=dfEnd?today():dfStart;mode=1}
+function startDF(){field=myField();if(field<0&&saved)field=df.findIndex(x=>x.id===saved.id);day=today()>=dfStart&&today()<=dfEnd?today():dfStart;mode=1}
 function move(n){
  if(mode!==2)return shift(day,n*(mode?7:1))
  let d=at(day),k=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n)
@@ -253,6 +413,10 @@ document.addEventListener('click',ev=>{
  let b=ev.target.closest('[data-act]');if(!b)return
  let [a,v]=b.dataset.act.split(':')
  switch(a){
+ case 'cap':caps=Math.max(0,caps+Number(v));try{if(account)localStorage.setItem(capKey(),String(caps))}catch{}render();return
+ case 'switch':if(rotation===+v&&page===4)return;rotation=+v;filter=-1;focusDay=rotation===1?(today()>=dfStart&&today()<=dfEnd?today():dfStart):today().startsWith('2027')?today():'2027-01-01';if(page===0)page=4;break
+ case 'week':case 'pick':focusDay=v;render();return
+ case 'group':field=+v;page=4;rotation=1;break
  case 'clearDF':df=[];field=-1;break
  case 'remember':saveWeek(field);render();return
  case 'forget':saveWeek(-1);render();return
@@ -264,7 +428,7 @@ document.addEventListener('click',ev=>{
    return
  }
  case 'back':case 'logout':if(demo)location.href='./';else parent.postMessage({semester:a},location.origin);return
- case 'page':editing=null;page=+v;if(!page)filter=-1;break
+ case 'page':editing=null;page=+v;filter=-1;if(page===1){day=focusDay;mode=2;if(rotation===1&&(df.length||saved))filter=1}break
  case 'rot':filter=+v;page=1;mode=2;if(filter===1)startDF();break
  case 'today':day=today().startsWith('2027')?today():'2027-01-01';mode=0;break
  case 'prev':case 'next':{const next=move(a==='prev'?-1:1);day=next.startsWith('2027')?next:next<'2027'?'2027-01-01':'2027-12-31';break}
@@ -281,7 +445,7 @@ document.addEventListener('click',ev=>{
 window.addEventListener('message',ev=>{
  if(demo||ev.source!==parent||ev.origin!==location.origin||ev.data?.semester!=='open')return
  account=ev.data.name||'';key=account?'t7a:2027.1:'+account:''
- face=!!ev.data.face;readWeek();document.body.classList.toggle('dark',ev.data.dark)
+ face=!!ev.data.face;readWeek();field=myField();try{caps=Number(localStorage.getItem(capKey()))||0}catch{caps=0}document.body.classList.toggle('dark',ev.data.dark)
  try{events=key?JSON.parse(localStorage.getItem(key)||'[]'):[]}catch{events=[]}
  if(!Array.isArray(events))events=[]
  show()
