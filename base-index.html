@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>GO | PED T7A • Painel do Internato</title>
 <meta name="description" content="Painel oficial da Turma T7A para acompanhar escalas, seminários, avisos e atividades do internato de Ginecologia e Obstetrícia.">
 <meta name="theme-color" content="#050816">
@@ -2219,7 +2219,7 @@ window.filtrarSeletorAluno = window.filtrarSeletorAluno || function() {};
 </div>
 <div class="space-y-4 text-left pt-2">
 <div>
-<label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1.5">Selecione o seu Nome</label>
+<label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1.5" for="aluno-select-trigger">Nome</label>
 <div class="relative">
 <button type="button" id="aluno-select-trigger" class="login-student-trigger" onclick="abrirSeletorAluno()" aria-haspopup="dialog" aria-controls="aluno-picker-modal">
 <span class="login-student-trigger-icon" aria-hidden="true">
@@ -2290,7 +2290,7 @@ window.filtrarSeletorAluno = window.filtrarSeletorAluno || function() {};
 </div>
 </div>
 <div>
-<label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1.5">Senha de Acesso</label>
+<label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1.5" for="senha-input">Senha de acesso</label>
 <input type="password" id="senha-input" placeholder="Digite a senha" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-medium focus:outline-none focus:border-blue-500 text-center transition-all placeholder:text-zinc-500 shadow-inner">
 </div>
 <button type="button" id="login-submit-button" onclick="verificarSenha()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-65 disabled:cursor-wait text-white font-outfit font-bold tracking-wide py-3.5 rounded-xl transition-all shadow-[0_0_20px_rgba(79,70,229,0.4)] active:scale-95 cursor-pointer text-sm">ACESSAR SISTEMA</button>
@@ -9753,6 +9753,130 @@ function estadoTemporalDataPed(dataObj){
  new MutationObserver(()=>{if(dialog.open&&!signed())closeTerm()}).observe(document.body,{attributes:true,attributeFilter:['class']})
 })()
 </script>
+<style id="t7-legibilidade">
+/* Mesmos controles e temas de GO e Pediatria. */
+:root {
+  --t7-ink:#17243b; --t7-secondary:#475569; --t7-line:#d5deea;
+  --t7-panel:#fff; --t7-accent:#194fba; --t7-tint:#edf4ff;
+}
+html.dark {
+  --t7-ink:#f4f7ff; --t7-secondary:#bdc9dc; --t7-line:#334056;
+  --t7-panel:#121b2c; --t7-accent:#94c3ff; --t7-tint:#1c3050;
+}
+html.tema-rosa { --t7-accent:#a21759; --t7-tint:#ffedf6 }
+html.dark.tema-rosa { --t7-accent:#ffabd3; --t7-tint:#422339 }
+body :is(button,a,input,select,summary,textarea):focus-visible {
+  outline:3px solid var(--t7-accent)!important; outline-offset:2px;
+}
+#login-overlay > .glass-panel {
+  margin-block:auto; flex-shrink:0; border-radius:22px;
+  padding:clamp(18px,5vw,28px); border-color:#ffffff26;
+  background:linear-gradient(155deg,#172236fa,#0b1120fa);
+  box-shadow:0 22px 70px #02061770;
+}
+#login-overlay h2 {font-size:1.55rem;line-height:1.2;letter-spacing:-.035em}
+#login-overlay h2+p {font-size:.82rem;color:#bfcbdf}
+#login-overlay label {font-size:.82rem;letter-spacing:.01em;text-transform:none;color:#d6dfef}
+#login-overlay :is(#senha-input,#aluno-select-trigger) {border-color:#45526a;background:#08111f;min-height:52px}
+#login-overlay :is(input,#aluno-select-trigger):focus-visible {outline-color:#94c3ff!important}
+#login-overlay #senha-input {font-size:16px;text-align:left}
+#login-overlay #senha-input::placeholder,#login-overlay .login-student-trigger-hint {color:#afbed4}
+#login-overlay .login-student-trigger-hint {font-size:.75rem;line-height:1.35}
+#login-overlay .login-student-trigger-name {font-size:.94rem}
+#login-submit-button {min-height:50px;box-shadow:0 5px 16px #02061744;font-size:.95rem}
+#btn-trocar-senha-login {min-height:44px;font-size:.84rem}
+main .dashboard-topbar h2 {letter-spacing:-.025em;overflow-wrap:anywhere}
+main .dashboard-clock,.turno-card,.timeline-card,.t7-week {font-variant-numeric:tabular-nums}
+main .today-hero.glass-panel {
+  background:linear-gradient(115deg,var(--t7-tint),var(--t7-panel));
+  border-color:var(--t7-line);box-shadow:0 6px 22px #030b190a;
+}
+main .today-hero h3 {letter-spacing:-.035em;line-height:1.18;text-wrap:balance}
+main .today-hero p,main .timeline-card>div:first-child>div:first-child>p {
+  color:var(--t7-secondary);font-size:.85rem;line-height:1.45;
+}
+main .timeline-item[data-state="passado"] {opacity:1}
+main .timeline-item[data-state="passado"] .timeline-card {border-style:dashed;filter:none}
+main .timeline-item:not([data-state="agora"]) .timeline-card {
+  background:var(--t7-panel);border-color:var(--t7-line);
+}
+main .timeline-item[data-state="agora"] .timeline-card {
+  background:var(--t7-tint);box-shadow:inset 3px 0 var(--t7-accent);
+}
+main .timeline-card>div:first-child {flex-wrap:wrap;row-gap:8px}
+main .timeline-card>div:first-child>div:first-child {flex:1 1 145px;min-width:0}
+main .timeline-card h4,main .turno-card h4 {overflow-wrap:anywhere;line-height:1.25}
+main .timeline-card>div:first-child>span.shrink-0,
+main .turno-card>.mt-auto>div:first-child>span:first-child {
+  font-size:.88rem;line-height:1.3;color:var(--t7-accent);background:var(--t7-tint);
+  font-weight:750;letter-spacing:.01em;border:1px solid var(--t7-line);
+}
+main .turno-card>.mt-auto>div:first-child {flex-wrap:wrap}
+main .turno-card>span.uppercase,main .timeline-card .uppercase.text-blue-500 {
+  font-size:.72rem;letter-spacing:.12em;color:var(--t7-accent)
+}
+main .turno-card.turno-passado-card {opacity:1!important;filter:saturate(.8)!important}
+main .turno-card[data-estado-temporal="passado"] h4 {color:var(--t7-secondary)}
+main :is(.stat-card,.trio-spotlight,.quick-card) {border-color:var(--t7-line);box-shadow:0 4px 16px #0208190d}
+:is(#container-abas-dias,#ped-container-abas-dias) button {
+  min-width:0;min-height:64px;padding:12px 2px 8px;row-gap:2px;
+  font-variant-numeric:tabular-nums;
+}
+:is(#container-abas-dias,#ped-container-abas-dias) button:is(.opacity-50,.temporal-tab-passado) {
+  opacity:1;filter:none;color:var(--t7-secondary);border-style:dashed;
+}
+:is(#container-abas-dias,#ped-container-abas-dias) button:is(.temporal-tab-passado-selecionado,.bg-gradient-to-br) {
+  color:white;background:#2258bf;box-shadow:0 3px 9px #1847a021;
+}
+.tema-rosa :is(#container-abas-dias,#ped-container-abas-dias) button:is(.temporal-tab-passado-selecionado,.bg-gradient-to-br) {background:#aa1b63}
+:is(#container-abas-dias,#ped-container-abas-dias) button>span:last-child {font-size:.88rem;margin-top:0}
+:is(#container-abas-dias,#ped-container-abas-dias) button>span.absolute,
+:is(#container-abas-dias,#ped-container-abas-dias) .temporal-mini-badge {
+  position:static;order:3;background:transparent;border:none;letter-spacing:.04em;
+  font-size:.58rem;line-height:1.2;color:inherit;padding:0;
+}
+main .t7-week {border-color:var(--t7-line);background:var(--t7-panel);color:var(--t7-ink)}
+main .t7-week summary {background:var(--t7-tint);color:var(--t7-accent);gap:8px;flex-wrap:wrap}
+main .t7-week summary>span:first-child {font-size:.9rem;flex:1 1 auto}
+main .t7-week summary:after {content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px}
+main .t7-week[open] summary:after {transform:rotate(225deg);margin-bottom:0}
+main .t7-week input[type=file] {font-size:.82rem;color:var(--t7-secondary)}
+main .t7-week input::file-selector-button {
+  border:0;background:var(--t7-tint);color:var(--t7-accent);font-weight:700;
+  border-radius:10px;padding:10px;margin-right:8px;min-height:44px;cursor:pointer;
+}
+main .t7-week input[type=checkbox] {width:18px;height:18px;vertical-align:middle;accent-color:var(--brand-blue)}
+main .t7-week td {background:var(--t7-tint);color:var(--t7-accent);font-size:.92rem}
+main .t7-week th {opacity:1;color:var(--t7-secondary)}
+main .t7-week .t7-line {color:var(--t7-secondary);font-size:.8rem}
+main .t7-week button {color:var(--t7-accent);min-height:44px}
+@media(max-width:1023px){
+  :is(#mobile-bottom-nav,#ped-mobile-bottom-nav) .mobile-bottom-item {
+    color:var(--t7-secondary);min-height:50px;transform:none;
+  }
+  :is(#mobile-bottom-nav,#ped-mobile-bottom-nav) .mobile-bottom-item.is-active {color:var(--t7-accent)}
+  :is(#mobile-bottom-nav,#ped-mobile-bottom-nav) .mobile-bottom-item.is-active .mobile-bottom-icon {
+    background:var(--t7-tint);box-shadow:inset 0 0 0 1px var(--t7-line);
+  }
+  :is(#mobile-bottom-nav,#ped-mobile-bottom-nav) .mobile-bottom-item>span:last-child {
+    font-size:clamp(10px,2.85vw,12px)!important;line-height:1.2!important;letter-spacing:-.015em;
+  }
+  :is(#login-overlay,#aluno-picker-modal) input {font-size:16px}
+  main .dashboard-topbar {flex-wrap:wrap;row-gap:8px}
+  main .dashboard-topbar>div:first-child {min-width:120px}
+  main .dashboard-topbar-actions {max-width:100%;flex-wrap:wrap}
+}
+@media(max-width:390px){
+  :is(#container-abas-dias,#ped-container-abas-dias) button>span.uppercase:not(.absolute) {font-size:.61rem;letter-spacing:0}
+  main .timeline-item {grid-template-columns:34px minmax(0,1fr);gap:8px}
+  main .timeline-dot {width:34px;height:34px;border-radius:12px}
+  main .timeline-list:before {left:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.turno-card,.timeline-dot,.quick-card,.stat-card,.mobile-bottom-item,.turno-atual-card,.status-orbit),
+  .turno-atual-card::after {animation:none!important;transition:none!important;transform:none!important}
+}
+</style>
 </body>
 </html>
 
