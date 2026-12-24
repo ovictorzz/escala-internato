@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>T7A · 2027.1 • Painel do Internato</title>
-<meta name="description" content="Painel oficial da Turma T7A para acompanhar escalas, seminários, avisos e atividades do internato de Saúde Mental e Medicina da Família e Comunidade.">
+<meta name="description" content="Painel oficial da Turma T7A para acompanhar escalas, seminários, avisos e atividades do internato de Saúde Mental (Psiquiatria), MFC-DF e MFC-GO.">
 <meta name="theme-color" content="#050816">
 <meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-title" content="T7A">
@@ -354,7 +354,7 @@ scroll-behavior: auto !important;
 }
 
 
-/* Card PED — Turnos restantes */
+/* Card — Turnos restantes */
 .ped-turnos-restantes-grid {
 display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
@@ -1871,7 +1871,7 @@ main { padding-bottom: 26px !important; }
  .ped-pc-equilibrado .stat-carga,.ped-pc-equilibrado .ped-restantes-card {align-self:stretch;}
 }
 
-/* PED weeks: responsive grid without horizontal scrolling. */
+/* Weeks: responsive grid without horizontal scrolling. */
 #ped-semanas-tab-container {
   grid-template-columns:repeat(3,minmax(0,1fr));
   overflow:visible;
@@ -2067,7 +2067,7 @@ option{background:white;color:#18181b}
 #views .days button{padding:0;position:relative}
 #views .days .dot:after{content:"";position:absolute;bottom:3px;width:5px;height:5px;background:currentColor;border-radius:50%}
 #views progress{width:100%;accent-color:var(--brand-blue)}
-@media(max-width:700px){.dashboard-topbar-actions{width:100%;justify-content:space-between}#rotation-switcher button{padding:0 7px;font-size:10px}.dashboard-topbar>div:first-child{flex-basis:100%}#rotation-switcher{max-width:calc(100% - 49px)}#views .card{padding:12px}}
+@media(max-width:700px){.dashboard-topbar-actions{width:100%;justify-content:space-between}#rotation-switcher button{padding:0 7px;font-size:10px}.dashboard-topbar>div:first-child{flex-basis:100%}#rotation-switcher{max-width:calc(100% - 49px);display:grid;grid-template-columns:minmax(0,1fr) auto auto}#rotation-switcher button{white-space:normal;letter-spacing:0;padding:0 5px;line-height:1.2;height:auto}#views .card{padding:12px}}
 </style></head>
 <body class="app-authenticated flex flex-col lg:flex-row selection:bg-blue-500 selection:text-white">
 <aside class="w-full lg:w-80 glass-panel border-b lg:border-b-0 lg:border-r border-black/10 dark:border-white/5 flex flex-col justify-between p-5 lg:p-6 shrink-0 z-30 shadow-2xl">
@@ -2292,7 +2292,7 @@ Escala Diária por Turnos
 </nav>
 <script>
 const $=s=>document.querySelector(s), main=$('main')
-const rotations=['Saúde Mental e Psiquiatria','Medicina da Família e Comunidade — Brasília','Medicina da Família e Comunidade — Alexânia']
+const rotations=['Saúde Mental (Psiquiatria)','MFC-DF','MFC-GO']
 const colors=['hue','df','alex']
 const paths={
  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',cal:'M3 6h18v15H3zM3 10h18M8 3v5m8-5v5',
@@ -2343,7 +2343,7 @@ function loadFields(rows){
 }
 function localPicker(){
  return df.length?button('clearDF','Fechar escala privada','compact'):
- '<label style="margin:12px 0">Importar escala de MFC Brasília<input type="file" id="dfFile" accept=".json,application/json"></label><small>Selecione o arquivo JSON. Os dados ficam apenas nesta aba até você sair ou recarregar.</small>'
+ '<label style="margin:12px 0">Importar escala de MFC-DF<input type="file" id="dfFile" accept=".json,application/json"></label><small>Selecione o arquivo JSON. Os dados ficam apenas nesta aba até você sair ou recarregar.</small>'
 }
 document.addEventListener('change',async ev=>{
  if(ev.target.id!=='dfFile')return
@@ -2355,7 +2355,7 @@ document.addEventListener('change',async ev=>{
   rotation=1;startDF();focusDay=day;filter=1
   if(page===1)filter=1;else if(page!==5)page=4
   show()
- }catch{alert('Confira o arquivo selecionado. Use a escala MFC Brasília em formato JSON.')}
+ }catch{alert('Confira o arquivo selecionado. Use a escala MFC-DF em formato JSON.')}
 })
 const shiftNames={M:'Manhã',T:'Tarde',MT:'Manhã e tarde',TN:'Tarde e noite'}
 let field=-1,face=false,saved=null
@@ -2410,7 +2410,7 @@ function fieldList(start,n){
  const dates=Array.from({length:n},(_,j)=>shift(start,j)).filter(date=>weekly(date).length)
  let rows=dates.map(date=>'<div class="entry"><strong>'+fmt(date,{weekday:'short',day:'2-digit',month:'2-digit'})+'</strong>'+
  weekly(date).map(x=>'<p>'+x.unit+(x.id===9?' (pendente)':'')+(x.teacher?' · '+x.teacher:'')+'<small>'+(x.remembered?shiftNames[rosterDay(x,date)]:dfShift(date,x.id-1))+(x.guest?' · '+x.guest+' (outro grupo)':'')+'</small></p>').join('')+'</div>')
- return '<section class="card"><h2>Turnos previstos · MFC Brasília</h2>'+
+ return '<section class="card"><h2>Turnos previstos · MFC-DF</h2>'+
  (!rows.length?'<p class="muted">Nenhum turno previsto neste período para a seleção.</p>':n>7&&filter===1&&field===-1?'<p class="muted">Escolha um dia no calendário ou filtre por campo para ver os turnos.</p>':rows.join(''))+'</section>'
 }
 
@@ -2469,7 +2469,7 @@ const blocks=[
  [dfStart,dfEnd],
  ['2027-05-10','2027-06-18']
 ]
-const switches=['Saúde Mental','MFC Brasília','MFC Alexânia']
+const switches=rotations
 const sequence=[[0,1,2],[2,0,1],[1,2,0]]
 const periodOf=d=>blocks.findIndex(([a,b])=>d>=a&&d<=b)
 const firstDay=i=>periodOf(today())===i?today():blocks[i][0]
@@ -2582,13 +2582,13 @@ function schedule(){
  const wk=Math.round((at(start)-at(begin))/604800000)
  const lessons=dates.flatMap(d=>personal(d,rotation))
  const count=dates.reduce((sum,d)=>sum+rosterDay(x,d).length,0)
- const label=x?pad(x.id)+' · '+x.unit:rotation===1?'MFC Brasília':'Grupo A'
+ const label=x?pad(x.id)+' · '+x.unit:rotation===1?'MFC-DF':'Grupo A'
  set('grupo-badge-num',x?pad(x.id):'A')
  html('titulo-grupo-header',label)
  html('grupo-select','<option disabled value="-1">'+(rotation!==1?'Escala a confirmar':df.length?'Escolha o campo':saved?'Campo salvo':'Importe a escala')+'</option>'+df.map((row,i)=>'<option value="'+i+'">'+pad(row.id)+' · '+row.unit+' · '+row.teacher+'</option>').join(''))
  id('grupo-select').value=String(field<0&&x&&df.length?df.indexOf(x):field)
  hide('select-wrap',rotation!==1||!df.length)
- html('df-actions',rotation!==1?'':(df.length?button('clearDF','Fechar escala','link27'):'<label class="link27 cursor-pointer">Abrir escala de MFC DF<input id="dfFile" class="sr-only" type="file" accept=".json,application/json"></label>')+
+ html('df-actions',rotation!==1?'':(df.length?button('clearDF','Fechar escala','link27'):'<label class="link27 cursor-pointer">Abrir escala de MFC-DF<input id="dfFile" class="sr-only" type="file" accept=".json,application/json"></label>')+
  (account&&field>=0&&x&&df.length&&saved?.id!==x.id?button('remember','Lembrar campo','link27'):'')+(saved?button('forget','Esquecer campo','link27'):''))
  set('stat-semana',(wk+1)+' de 6')
  set('stat-atividades',x?count:'—')
@@ -2624,7 +2624,7 @@ function render(){
  set('profile-initials',account?account.split(' ').slice(0,2).map(s=>s[0]).join(''):'T7')
  set('proxima-atividade-badge','Grupo A · 2027.1')
  html('proxima-atividade-conteudo',nextActivity())
- id('banner-hero').dataset.code=['SM','DF','ALX'][rotation]
+ id('banner-hero').dataset.code=['SM','DF','GO'][rotation]
  set('rot-title',rotations[rotation])
  set('contador-dias','Grupo A · '+(rotation+1)+'º rodízio · '+spanOf(rotation))
  html('rotation-switcher',switches.map((name,i)=>button('switch:'+i,name,rotation===i?'is-active':'','aria-pressed="'+(rotation===i)+'"')).join(''))
@@ -2694,7 +2694,7 @@ window.addEventListener('message',ev=>{
 })
 try{changeTheme(localStorage.getItem('corPainel')==='rosa',localStorage.getItem('tema')!=='claro')}catch{}
 filter=rotation
-html('notification-list','<button type="button" onclick="alternarModo(\'recados\')" class="p-4 text-left text-sm">MFC Brasília · Distribuição provisória e regras de permuta</button>')
+html('notification-list','<button type="button" onclick="alternarModo(\'recados\')" class="p-4 text-left text-sm">MFC-DF · Distribuição provisória e regras de permuta</button>')
 set('notification-summary','Grupo A · 2027.1')
 render()
 if(!demo)parent.postMessage({semester:'ready'},location.origin)
